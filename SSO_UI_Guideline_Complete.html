@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSO — UI Guideline: All Screens (Complete)</title>
+<style>
+:root{
+  --g:#1D9E75;--gd:#085041;--gm:#0F6E56;--gl:#E1F5EE;
+  --b:#185FA5;--bd:#0C447C;--bl:#E6F1FB;
+  --r:#E24B4A;--rl:#FCEBEB;
+  --a:#BA7517;--al:#FAEEDA;
+  --p:#534AB7;--pl:#EEEDFE;
+  --bg:#ffffff;--bg2:#f9fafb;--tx:#111827;--txs:#6B7280;--brd:#E5E7EB;
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#1c1c1e;--bg2:#2c2c2e;--tx:#f0efe9;--txs:#9c9a92;--brd:#3a3a3c;
+  --gl:#063d28;--gd:#9FE1CB;--bl:#042c53;--bd:#85b7eb;--rl:#3b1010;--al:#2a1c06;--pl:#1a1840}
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f0f4f3;color:var(--tx);padding:24px 20px}
+
+.doc-header{background:linear-gradient(135deg,var(--gd),var(--g));border-radius:16px;padding:24px 28px;margin-bottom:28px;color:#fff}
+.doc-header h1{font-size:22px;font-weight:700;margin-bottom:4px}
+.doc-header p{font-size:13px;opacity:.82}
+.doc-meta{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.doc-meta span{font-size:11px;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:20px}
+
+.phase-bar{border-radius:10px;padding:10px 16px;margin:24px 0 6px;color:#fff;font-size:13px;font-weight:700}
+.phase-note{font-size:11px;color:var(--txs);margin:0 0 12px 2px;line-height:1.7}
+.pg-label{font-size:12px;font-weight:700;color:var(--gm);margin:18px 0 4px;padding-left:10px;border-left:4px solid var(--g)}
+.pg-label.red{color:#791F1F;border-color:var(--r)}
+.pg-label.amber{color:#633806;border-color:var(--a)}
+.pg-note{font-size:11px;color:var(--txs);margin:0 0 10px 14px}
+
+.phones{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin-bottom:12px}
+.pw{flex-shrink:0}
+.plbl{font-size:10px;font-weight:700;margin-bottom:5px;text-align:center}
+
+.ph{width:252px;background:#1a1a1c;border-radius:32px;padding:9px;box-shadow:0 16px 48px rgba(0,0,0,.3)}
+.ph::before{content:'';display:block;width:56px;height:5px;background:#2c2c2e;border-radius:3px;margin:0 auto 8px}
+.ps{background:var(--bg);border-radius:24px;overflow:hidden;position:relative;min-height:480px}
+
+.sb{display:flex;justify-content:space-between;padding:7px 14px 4px;font-size:10px;color:rgba(255,255,255,.85);font-weight:500}
+.gh{padding:14px 14px 16px;text-align:center}
+.gh .ti{font-size:11px;color:rgba(255,255,255,.7);margin-bottom:3px}
+.gh .nm{font-size:16px;font-weight:700;color:#fff}
+.gh .sub{font-size:10px;color:rgba(255,255,255,.65);margin-top:2px}
+.pnb{padding:10px 14px;display:flex;align-items:center;gap:8px}
+.pnb .bk{color:rgba(255,255,255,.8);font-size:15px}
+.pnb .ty{font-size:10px;color:rgba(255,255,255,.7)}
+.pnb .nm2{font-size:13px;font-weight:700;color:#fff}
+
+/* Progress */
+.pw2{padding:10px 14px 6px;background:var(--bg)}
+.ps2{display:flex;gap:3px;margin-bottom:5px}
+.ps2s{flex:1;height:4px;border-radius:2px;background:var(--brd)}
+.ps2s.done{background:var(--g)}
+.ps2s.act{background:var(--g);opacity:.5}
+.ps2s.err{background:var(--r)}
+.pl2{display:flex;justify-content:space-between;font-size:9px;color:var(--txs)}
+.pl2 .dn{font-weight:700;color:var(--gm)}
+.pl2 .ac{font-weight:700;color:var(--g)}
+.pl2 .er{font-weight:700;color:var(--r)}
+
+.sc{padding:14px 14px 82px}
+
+/* Form fields */
+.field{margin-bottom:10px}
+.field label{font-size:10px;font-weight:700;color:var(--txs);display:block;margin-bottom:4px}
+.field input{width:100%;border:1.5px solid var(--brd);border-radius:8px;padding:9px 12px;font-size:12px;color:var(--tx);background:var(--bg2);font-family:inherit}
+.field input.focus{border-color:var(--g);background:#f0fbf7}
+.field input.error{border-color:var(--r);background:var(--rl)}
+.field input.disabled{background:var(--bg2);color:var(--txs);opacity:.6}
+.field .hint{font-size:10px;color:var(--txs);margin-top:3px}
+.field .err-msg{font-size:10px;color:var(--r);margin-top:3px;display:flex;align-items:center;gap:4px}
+.field .pw-toggle{position:relative}
+.field .pw-toggle input{padding-right:36px}
+.field .pw-eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:14px;cursor:pointer;color:var(--txs)}
+
+/* OTP */
+.otp-wrap{display:flex;gap:6px;justify-content:center;margin:12px 0 8px}
+.otp-box{width:34px;height:42px;border-radius:8px;font-size:18px;font-weight:700;border:1.5px solid var(--brd);background:var(--bg2);color:var(--tx);display:flex;align-items:center;justify-content:center}
+.otp-box.f{border-color:var(--g);background:var(--gl);color:var(--gd)}
+.otp-box.fe{border-color:var(--r);background:var(--rl);color:#791F1F}
+.otp-box.ac{border-color:var(--b);border-width:2px}
+.otp-timer{text-align:center;font-size:10px;color:var(--txs);margin-bottom:8px}
+
+/* Attempt dots */
+.attempt-row{display:flex;gap:6px;justify-content:center;margin-bottom:6px}
+.adot{width:10px;height:10px;border-radius:50%}
+.adot.used{background:var(--r)}
+.adot.left{background:var(--brd)}
+
+/* eKYC */
+.kyc-area{background:var(--bg2);border-radius:12px;padding:16px;margin-bottom:10px;text-align:center}
+.kyc-icon{font-size:36px;margin-bottom:8px}
+.kyc-title{font-size:13px;font-weight:700;color:var(--tx);margin-bottom:4px}
+.kyc-sub{font-size:10px;color:var(--txs);line-height:1.6}
+.kyc-steps{display:flex;gap:6px;margin-top:12px}
+.kyc-step{flex:1;padding:7px 4px;background:var(--bg);border-radius:8px;border:.5px solid var(--brd);text-align:center;font-size:9px;color:var(--txs)}
+.kyc-step.done{border-color:var(--g);color:var(--gm);background:var(--gl)}
+.kyc-step.curr{border-color:var(--b);color:var(--bd);background:var(--bl)}
+.kyc-step.err{border-color:var(--r);color:#791F1F;background:var(--rl)}
+.kyc-step .ic{font-size:16px;margin-bottom:3px}
+
+/* Name boxes */
+.name-box{border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.name-box.new{background:var(--gl);border:.5px solid var(--g)}
+.name-box.old{background:var(--bg2);border:.5px solid var(--brd)}
+.name-box.mismatch{background:var(--rl);border:.5px solid var(--r)}
+.name-lbl{font-size:10px;font-weight:700;margin-bottom:3px}
+.name-val{font-size:13px;font-weight:700}
+
+/* Consent */
+.consent-co{background:var(--bg);border-radius:10px;border:.5px solid var(--brd);margin-bottom:8px;overflow:hidden}
+.consent-head{padding:8px 12px;display:flex;align-items:center;gap:8px;border-bottom:.5px solid var(--brd)}
+.consent-logo{width:28px;height:20px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;flex-shrink:0}
+.consent-name{font-size:11px;font-weight:700;color:var(--tx)}
+.consent-items{padding:8px 12px}
+.consent-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:10px;color:var(--txs);border-bottom:.5px solid #f9fafb;line-height:1.5}
+.consent-item:last-child{border-bottom:none}
+
+/* Info groups */
+.ig{background:var(--bg);border-radius:10px;border:.5px solid var(--brd);margin-bottom:8px;overflow:hidden}
+.igh{padding:8px 12px;font-size:11px;font-weight:700;border-bottom:.5px solid rgba(0,0,0,.06)}
+.igh.g{background:var(--gl);color:var(--gd)}
+.igh.r{background:var(--rl);color:#791F1F}
+.igh.a{background:var(--al);color:#633806}
+.igh.b{background:var(--bl);color:var(--bd)}
+.ir{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:.5px solid #f9fafb;font-size:10.5px}
+.ir:last-child{border-bottom:none}
+.ir.hl{background:#f0fbf7}
+.ir .lbl{color:var(--txs)}
+.ir .vl{font-weight:600;text-align:right}
+.ir .vl.g{color:var(--g)}
+.ir .vl.r{color:var(--r)}
+
+/* Banner */
+.banner{border-radius:8px;padding:9px 12px;margin-bottom:8px;font-size:10px;line-height:1.6}
+.banner.info{background:var(--bl);color:var(--bd)}
+.banner.warn{background:var(--al);color:#633806}
+.banner.danger{background:var(--rl);color:#991b1b}
+.banner.success{background:var(--gl);color:var(--gd)}
+.banner strong{font-weight:700}
+
+/* Lock state */
+.lock-box{background:var(--rl);border-radius:12px;padding:16px;text-align:center;margin-bottom:10px}
+.lock-icon{font-size:40px;margin-bottom:8px}
+.lock-title{font-size:14px;font-weight:700;color:#791F1F;margin-bottom:4px}
+.lock-sub{font-size:10px;color:#991b1b;line-height:1.6}
+.lock-timer{font-size:22px;font-weight:700;color:var(--r);margin:8px 0 4px}
+.lock-timer-lbl{font-size:10px;color:#991b1b}
+
+/* Success */
+.suc-wrap{text-align:center;padding:16px 0 10px}
+.suc-icon{font-size:44px;margin-bottom:8px}
+.suc-title{font-size:15px;font-weight:700;margin-bottom:3px}
+.suc-sub{font-size:10px;color:var(--txs);line-height:1.6}
+
+/* Returning user */
+.ret-avatar{width:52px;height:52px;border-radius:50%;background:var(--gl);border:2px solid var(--g);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:var(--g);margin:0 auto 6px}
+.ret-name{font-size:13px;font-weight:700;text-align:center;color:var(--tx);margin-bottom:3px}
+.ret-sub{font-size:10px;text-align:center;color:var(--txs);margin-bottom:12px}
+.divider{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:10px;color:var(--txs)}
+.divider::before,.divider::after{content:'';flex:1;height:.5px;background:var(--brd)}
+
+/* Bottom bar */
+.bb{position:absolute;bottom:0;left:0;right:0;background:var(--bg);border-top:.5px solid var(--brd);padding:9px 12px 13px;display:flex;flex-direction:column;gap:6px}
+.bp{color:#fff;border:none;border-radius:20px;padding:11px 0;width:100%;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:5px}
+.bp.g{background:var(--g)}
+.bp.b{background:var(--b)}
+.bp.r{background:var(--r)}
+.bp.gray{background:#9ca3af}
+.br2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.bs{background:transparent;border-radius:20px;padding:8px 0;width:100%;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:4px}
+.bs.g{color:var(--g);border:1.5px solid var(--g)}
+.bs.r{color:var(--r);border:1.5px solid var(--r)}
+.bs.ghost{color:var(--txs);border:1.5px solid var(--brd)}
+.bs.link{border:none;color:var(--txs);font-size:10px;text-decoration:underline;padding:3px 0}
+
+/* Popup */
+.pov{min-height:280px;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;border-radius:0 0 24px 24px}
+.pop{background:var(--bg);border-radius:16px;width:88%;padding:18px}
+.pop-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.pop-t{font-size:13px;font-weight:700;color:var(--tx)}
+.pop-x{width:22px;height:22px;border-radius:50%;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-size:11px;color:#6b7280;cursor:pointer}
+
+/* Note */
+.note{background:var(--bg2);border-radius:8px;padding:9px 11px;font-size:10px;color:var(--txs);line-height:1.6;margin-top:8px}
+.note strong{color:var(--tx);font-weight:600}
+
+/* Legend */
+.legend{display:flex;gap:16px;flex-wrap:wrap;padding:14px 18px;background:var(--bg);border-radius:12px;border:.5px solid var(--brd);margin-top:28px;font-size:11px}
+.ldot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+  <h1>SSO — UI Guideline: All Screens (Complete)</h1>
+  <p>Customer Service Portal · SELife & INSURE · Happy Case + Error Cases ครบทุก Scenario</p>
+  <div class="doc-meta">
+    <span>Phase 1 New User</span><span>Phase 2 Name Compare</span>
+    <span>Phase 3 Consent</span><span>Returning User</span>
+    <span>Error Cases ครบ</span><span>Internal Use Only</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SCENARIO A: NEW USER — HAPPY CASE
+     ══════════════════════════════════════ -->
+<div class="phase-bar" style="background:linear-gradient(135deg,var(--gd),var(--g))">Scenario A — ลูกค้าใหม่ (Happy Case) · Phase 1→2→3</div>
+<div class="phase-note">eKYC สำเร็จ → ชื่อตรง → Consent ครบ → เข้า Portal ได้ทันที</div>
+
+<div class="pg-label">Phase 1 — ยืนยันตัวตน (eKYC + ผูกเบอร์)</div>
+<div class="phones">
+
+  <!-- A-1: หน้า Landing / เริ่มต้น -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--gm)">A-1 — หน้าเริ่มต้น</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:var(--g)"><span>9:41</span><span>▲◆■</span></div>
+      <div class="gh" style="background:linear-gradient(160deg,var(--gd),var(--g))">
+        <div style="font-size:32px;margin-bottom:8px">🛡</div>
+        <div class="nm">Thai Group Portal</div>
+        <div class="sub">SELife & INSURE · Customer Service</div>
+      </div>
+      <div class="sc" style="padding-top:16px">
+        <div style="text-align:center;margin-bottom:16px">
+          <div style="font-size:13px;font-weight:700;color:var(--tx);margin-bottom:4px">เริ่มต้นใช้งาน</div>
+          <div style="font-size:10px;color:var(--txs)">เข้าถึงข้อมูลและจัดการกรมธรรม์ของคุณ</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="background:var(--gl);border-radius:9px;padding:10px 12px;display:flex;align-items:center;gap:8px">
+            <span style="font-size:18px">✨</span>
+            <div><div style="font-size:11px;font-weight:700;color:var(--gd)">สมัครสมาชิก</div><div style="font-size:10px;color:var(--gm)">สำหรับลูกค้าที่ยังไม่เคยใช้งาน</div></div>
+          </div>
+          <div style="background:var(--bl);border-radius:9px;padding:10px 12px;display:flex;align-items:center;gap:8px">
+            <span style="font-size:18px">🔑</span>
+            <div><div style="font-size:11px;font-weight:700;color:var(--bd)">เข้าสู่ระบบ</div><div style="font-size:10px;color:var(--bd)">สำหรับสมาชิกที่มีบัญชีแล้ว</div></div>
+          </div>
+        </div>
+        <div class="note"><strong>Entry:</strong> เข้าจาก Website SELife/INSURE, LINE OA, Social Media</div>
+      </div>
+      <div class="bb">
+        <button class="bp g">✨ สมัครสมาชิก</button>
+        <button class="bs g">🔑 เข้าสู่ระบบ (มีบัญชีแล้ว)</button>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- A-2: eKYC กำลังดำเนินการ -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--gm)">A-2 — eKYC กำลังดำเนินการ</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:var(--g)"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:var(--g)"><span class="bk">‹</span><div><div class="ty">สมัครสมาชิก</div><div class="nm2">ยืนยันตัวตน</div></div></div>
+      <div class="pw2">
+        <div class="ps2">
+          <div class="ps2s act" style="border-radius:2px 0 0 2px"></div>
+          <div class="ps2s" style="margin-left:3px"></div>
+          <div class="ps2s" style="margin-left:3px"></div>
+          <div class="ps2s" style="margin-left:3px;border-radius:0 2px 2px 0"></div>
+        </div>
+        <div class="pl2"><span class="ac">ยืนยันตัวตน</span><span>ผูกเบอร์</span><span>ข้อมูล</span><span>Consent</span></div>
+      </div>
+      <div class="sc" style="padding-top:14px">
+        <div class="kyc-area">
+          <div class="kyc-icon">📱</div>
+          <div class="kyc-title">ยืนยันตัวตนด้วย eKYC</div>
+          <div class="kyc-sub">ระบบจะขอถ่ายรูปบัตรประชาชน<br>และถ่ายภาพใบหน้าเพื่อยืนยัน</div>
+          <div class="kyc-steps">
+            <div class="kyc-step curr"><div class="ic">🪪</div>บัตรประชาชน</div>
+            <div class="kyc-step"><div class="ic">🤳</div>ใบหน้า</div>
+            <div class="kyc-step"><div class="ic">✅</div>ยืนยัน</div>
+          </div>
+        </div>
+        <div class="banner info"><strong>Powered by Appman eKYC</strong> — ระบบจะเปิดกล้องเพื่อสแกนบัตรและใบหน้า กรุณาเตรียมบัตรประชาชนให้พร้อม</div>
+        <div class="note"><strong>Provider:</strong> Appman — ไม่ได้ build เอง<br>ข้อมูลจาก eKYC: ชื่อ-นามสกุล, เลขบัตร, วันเกิด</div>
+      </div>
+      <div class="bb">
+        <button class="bp g">📷 เริ่ม eKYC ด้วย Appman</button>
+        <button class="bs ghost">ต้องการความช่วยเหลือ?</button>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- A-3: eKYC สำเร็จ + OTP ผูกเบอร์ -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--gm)">A-3 — eKYC ✓ → OTP ผูกเบอร์</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:var(--g)"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:var(--g)"><span class="bk">‹</span><div><div class="ty">สมัครสมาชิก</div><div class="nm2">ผูกเบอร์มือถือ</div></div></div>
+      <div class="pw2">
+        <div class="ps2">
+          <div class="ps2s done" style="border-radius:2px 0 0 2px"></div>
+          <div class="ps2s act" style="margin-left:3px"></div>
+          <div class="ps2s" style="margin-left:3px"></div>
+          <div class="ps2s" style="margin-left:3px;border-radius:0 2px 2px 0"></div>
+        </div>
+        <div class="pl2"><span class="dn">ยืนยันตัวตน ✓</span><span class="ac">ผูกเบอร์</span><span>ข้อมูล</span><span>Consent</span></div>
+      </div>
+      <div class="sc">
+        <div class="banner success">eKYC สำเร็จ — ยืนยันตัวตนเรียบร้อยแล้ว</div>
+        <div style="text-align:center;margin-bottom:10px">
+          <div style="font-size:11px;color:var(--txs);margin-bottom:4px">ผูกเบอร์มือถือเป็นชื่อผู้ใช้งาน</div>
+        </div>
+        <div class="field">
+          <label>เบอร์มือถือ</label>
+          <input type="text" value="089-773-4466" class="focus">
+        </div>
+        <div class="note" style="margin-bottom:8px"><strong>หมายเหตุ:</strong> เบอร์นี้จะใช้เป็น Username สำหรับ Login ครั้งต่อไป</div>
+        <div style="text-align:center;margin-bottom:6px">
+          <div style="font-size:11px;color:var(--txs)">ส่ง OTP ไปยัง 089-773-4466</div>
+        </div>
+        <div class="otp-wrap">
+          <div class="otp-box f">4</div><div class="otp-box f">7</div><div class="otp-box f">2</div>
+          <div class="otp-box ac"></div><div class="otp-box"></div><div class="otp-box"></div>
+        </div>
+        <div class="otp-timer">หมดอายุใน <span style="color:var(--b);font-weight:700">04:12</span> · <span style="color:var(--g);cursor:pointer">ขอรหัสใหม่</span></div>
+      </div>
+      <div class="bb">
+        <button class="bp g">ยืนยันและดำเนินการต่อ</button>
+      </div>
+    </div></div>
+  </div>
+
+</div>
+
+<div class="pg-label">Phase 2 — Name Compare</div>
+<div class="phones">
+
+  <!-- A-4: ชื่อตรง -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--gm)">A-4 — ชื่อตรงกัน (ผ่านอัตโนมัติ)</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:var(--g)"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:var(--g)"><span class="bk">‹</span><div><div class="ty">สมัครสมาชิก</div><div class="nm2">ตรวจสอบข้อมูล</div></div></div>
+      <div class="pw2">
+        <div class="ps2">
+          <div class="ps2s done" style="border-radius:2px 0 0 2px"></div>
+          <div class="ps2s done" style="margin-left:3px"></div>
+          <div class="ps2s act" style="margin-left:3px"></div>
+          <div class="ps2s" style="margin-left:3px;border-radius:0 2px 2px 0"></div>
+        </div>
+        <div class="pl2"><span class="dn">ยืนยันตัวตน ✓</span><span class="dn">ผูกเบอร์ ✓</span><span class="ac">ข้อมูล</span><span>Consent</span></div>
+      </div>
+      <div class="sc">
+        <div class="banner success">ชื่อ-นามสกุลตรงกับระบบ ✓</div>
+        <div class="ig">
+          <div class="igh g">ข้อมูลที่ตรวจสอบแล้ว</div>
+          <div class="ir hl"><span class="lbl">ชื่อจาก eKYC</span><span class="vl g">สมหญิง จริงใจ</span></div>
+          <div class="ir"><span class="lbl">ชื่อในระบบ</span><span class="vl g">สมหญิง จริงใจ ✓</span></div>
+          <div class="ir"><span class="lbl">เบอร์มือถือ</span><span class="vl">089-773-4466</span></div>
+        </div>
+        <div class="note"><strong>Logic:</strong> ชื่อตรง → ผ่านอัตโนมัติ ไม่ต้องให้ลูกค้ากดอะไร<br>ระบบ redirect ไป Phase 3 ทันที</div>
+      </div>
+      <div class="bb">
+        <button class="bp g">ดำเนินการต่อ → Consent</button>
+      </div>
+    </div></div>
+  </div>
+
+</div>
+
+<div class="pg-label">Phase 3 — Consent</div>
+<div class="phones">
+
+  <!-- A-5: Consent -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--gm)">A-5 — เลือก Consent (SELife + INSURE)</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:var(--g)"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:var(--g)"><span class="bk">‹</span><div><div class="ty">สมัครสมาชิก</div><div class="nm2">ความยินยอม</div></div></div>
+      <div class="pw2">
+        <div class="ps2">
+          <div class="ps2s done" style="border-radius:2px 0 0 2px"></div>
+          <div class="ps2s done" style="margin-left:3px"></div>
+          <div class="ps2s done" style="margin-left:3px"></div>
+          <div class="ps2s act" style="margin-left:3px;border-radius:0 2px 2px 0"></div>
+        </div>
+        <div class="pl2"><span class="dn">✓</span><span class="dn">✓</span><span class="dn">✓</span><span class="ac">Consent</span></div>
+      </div>
+      <div class="sc">
+        <div class="consent-co">
+          <div class="consent-head">
+            <div class="consent-logo" style="background:var(--g)">se</div>
+            <div class="consent-name">SELife อาคเนย์ประกันชีวิต</div>
+          </div>
+          <div class="consent-items">
+            <div class="consent-item"><input type="checkbox" checked><span>ยินยอมให้เก็บและใช้ข้อมูลส่วนตัว เพื่อนำเสนอผลิตภัณฑ์</span></div>
+            <div class="consent-item"><input type="checkbox" checked><span>ยินยอมรับการติดต่อจากบริษัทผ่านช่องทางดิจิทัล</span></div>
+          </div>
+        </div>
+        <div class="consent-co">
+          <div class="consent-head">
+            <div class="consent-logo" style="background:var(--b)">IN</div>
+            <div class="consent-name">INSURE อาคเนย์ประกันภัย</div>
+          </div>
+          <div class="consent-items">
+            <div class="consent-item"><input type="checkbox" checked><span>ยินยอมให้เก็บและใช้ข้อมูลส่วนตัว เพื่อนำเสนอผลิตภัณฑ์</span></div>
+            <div class="consent-item"><input type="checkbox"><span>ยินยอมรับการติดต่อเพิ่มเติมทางการตลาด (ไม่บังคับ)</span></div>
+          </div>
+        </div>
+        <div class="banner info"><strong>OIC:</strong> Consent ของ SELife และ INSURE แยกอิสระจากกัน</div>
+      </div>
+      <div class="bb">
+        <button class="bp g">ยืนยันและเข้าใช้งาน</button>
+        <button class="bs ghost" style="font-size:10px">อ่านนโยบายความเป็นส่วนตัว</button>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- A-6: Success -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--gm)">A-6 — สมัครสมาชิกสำเร็จ</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:var(--g)"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:var(--g)"><span class="bk">‹</span><div><div class="ty">สมัครสมาชิก</div><div class="nm2">เสร็จสิ้น</div></div></div>
+      <div class="sc" style="padding-top:20px">
+        <div class="suc-wrap">
+          <div class="suc-icon">🎉</div>
+          <div class="suc-title" style="color:var(--gd)">สมัครสมาชิกสำเร็จ!</div>
+          <div class="suc-sub">ยินดีต้อนรับสู่ Thai Group Portal<br>คุณสมหญิง จริงใจ</div>
+        </div>
+        <div class="ig">
+          <div class="igh g">บัญชีที่สร้างแล้ว</div>
+          <div class="ir hl"><span class="lbl">Username</span><span class="vl g">089-773-4466</span></div>
+          <div class="ir"><span class="lbl">SELife Consent</span><span class="vl g">ยินยอม ✓</span></div>
+          <div class="ir"><span class="lbl">INSURE Consent</span><span class="vl g">ยินยอมบางส่วน</span></div>
+        </div>
+        <div class="banner info">Email ยืนยันการสมัครส่งไปที่อีเมลของคุณแล้ว</div>
+        <div class="note"><strong>หมายเหตุ:</strong> Login ครั้งต่อไปด้วย OTP SMS ที่เบอร์ 089-773-4466</div>
+      </div>
+      <div class="bb">
+        <button class="bp g">เข้าใช้งาน Portal →</button>
+      </div>
+    </div></div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     SCENARIO B: RETURNING USER
+     ══════════════════════════════════════ -->
+<div class="phase-bar" style="background:linear-gradient(135deg,var(--bd),var(--b))">Scenario B — ลูกค้าเดิม (Returning User Login)</div>
+<div class="phase-note">OTP SMS default · Biometric สำรอง · ID+Password สำรอง</div>
+
+<div class="phones">
+
+  <!-- B-1: Login OTP (default) -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--bd)">B-1 — เข้าสู่ระบบด้วย OTP (Default)</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:var(--b)"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:var(--b)"><span class="bk">‹</span><div><div class="ty">Thai Group Portal</div><div class="nm2">เข้าสู่ระบบ</div></div></div>
+      <div class="sc" style="padding-top:16px">
+        <div class="ret-avatar">ส</div>
+        <div class="ret-name">สมหญิง จริงใจ</div>
+        <div class="ret-sub">089-773-4466</div>
+        <div style="text-align:center;margin-bottom:8px">
+          <div style="font-size:11px;color:var(--txs)">ส่ง OTP ไปที่</div>
+          <div style="font-size:15px;font-weight:700;color:var(--b)">089-XXX-X466</div>
+        </div>
+        <div class="otp-wrap">
+          <div class="otp-box f" style="border-color:var(--b);background:var(--bl);color:var(--bd)">3</div>
+          <div class="otp-box f" style="border-color:var(--b);background:var(--bl);color:var(--bd)">8</div>
+          <div class="otp-box f" style="border-color:var(--b);background:var(--bl);color:var(--bd)">5</div>
+          <div class="otp-box ac" style="border-color:var(--b)"></div>
+          <div class="otp-box"></div>
+          <div class="otp-box"></div>
+        </div>
+        <div class="otp-timer">หมดอายุใน <span style="color:var(--b);font-weight:700">04:33</span> · <span style="color:var(--b);cursor:pointer">ขอรหัสใหม่</span></div>
+        <div class="divider">หรือเข้าสู่ระบบด้วย</div>
+        <div class="br2" style="gap:6px;margin-bottom:6px">
+          <div style="background:var(--bg2);border:.5px solid var(--brd);border-radius:8px;padding:8px;text-align:center;cursor:pointer">
+            <div style="font-size:18px;margin-bottom:3px">👆</div>
+            <div style="font-size:9px;font-weight:600;color:var(--txs)">Biometric / PIN</div>
+          </div>
+          <div style="background:var(--bg2);border:.5px solid var(--brd);border-radius:8px;padding:8px;text-align:center;cursor:pointer">
+            <div style="font-size:18px;margin-bottom:3px">🔑</div>
+            <div style="font-size:9px;font-weight:600;color:var(--txs)">รหัสผ่าน</div>
+          </div>
+        </div>
+        <div class="note"><strong>Default:</strong> OTP SMS ทุกครั้ง · Biometric เฉพาะอุปกรณ์ที่จำไว้</div>
+      </div>
+      <div class="bb">
+        <button class="bp b">ยืนยัน OTP และเข้าสู่ระบบ</button>
+        <button class="bs ghost">ไม่ใช่ฉัน? เปลี่ยนบัญชี</button>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- B-2: Login ID+Password -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--bd)">B-2 — เข้าสู่ระบบด้วย ID+Password</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:var(--b)"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:var(--b)"><span class="bk">‹</span><div><div class="ty">Thai Group Portal</div><div class="nm2">เข้าสู่ระบบ</div></div></div>
+      <div class="sc" style="padding-top:14px">
+        <div class="field">
+          <label>เลขบัตรประชาชน / เบอร์มือถือ</label>
+          <input type="text" value="089-773-4466" class="focus">
+        </div>
+        <div class="field">
+          <label>รหัสผ่าน</label>
+          <div class="pw-toggle">
+            <input type="password" value="••••••••" class="focus">
+            <span class="pw-eye">👁</span>
+          </div>
+        </div>
+        <div style="text-align:right;margin:-4px 0 10px">
+          <span style="font-size:10px;color:var(--b);cursor:pointer;text-decoration:underline">ลืมรหัสผ่าน?</span>
+        </div>
+        <div class="divider">หรือ</div>
+        <div style="text-align:center;margin-top:6px">
+          <span style="font-size:10px;color:var(--b);cursor:pointer;text-decoration:underline">เข้าสู่ระบบด้วย OTP SMS แทน</span>
+        </div>
+        <div class="note"><strong>สำรอง:</strong> ใช้เมื่อรับ SMS ไม่ได้หรือต้องการความสะดวก</div>
+      </div>
+      <div class="bb">
+        <button class="bp b">เข้าสู่ระบบ</button>
+        <button class="bs ghost">ยังไม่มีบัญชี? สมัครสมาชิก</button>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- B-3: Session expired popup -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--bd)">B-3 — Session หมดอายุ (Popup)</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:var(--g)"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:var(--g)"><span class="bk">‹</span><div><div class="ty">My Port</div><div class="nm2">กรมธรรม์ของฉัน</div></div></div>
+      <div class="pov">
+        <div class="pop">
+          <div class="pop-h">
+            <div class="pop-t">⏰ Session หมดอายุ</div>
+          </div>
+          <div style="font-size:10px;color:var(--txs);line-height:1.7;margin-bottom:12px">
+            คุณไม่ได้ใช้งานนานเกินไป Session ของคุณหมดอายุแล้ว กรุณาเข้าสู่ระบบใหม่เพื่อดำเนินการต่อ
+          </div>
+          <div style="background:var(--al);border-radius:8px;padding:8px 10px;font-size:10px;color:#633806;margin-bottom:12px">
+            ธุรกรรมที่กำลังทำอยู่ถูกยกเลิกอัตโนมัติเพื่อความปลอดภัย
+          </div>
+          <button class="bp b" style="border-radius:16px;padding:10px 0">🔑 เข้าสู่ระบบใหม่</button>
+        </div>
+      </div>
+      <div class="bb">
+        <button class="bp b">เข้าสู่ระบบใหม่</button>
+      </div>
+    </div></div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     SCENARIO C: NAME MISMATCH
+     ══════════════════════════════════════ -->
+<div class="phase-bar" style="background:linear-gradient(135deg,#633806,var(--a))">Scenario C — ชื่อ/นามสกุลไม่ตรง (Name Mismatch)</div>
+<div class="phase-note">ชื่อจาก eKYC ไม่ตรงกับชื่อในระบบ — ลูกค้าเลือกแก้ไขหรือเข้าก่อนแล้วค่อยแก้</div>
+
+<div class="phones">
+
+  <!-- C-1: Name mismatch detected -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--a)">C-1 — ตรวจพบชื่อไม่ตรง</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:#7a4d00"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:#7a4d00"><span class="bk">‹</span><div><div class="ty">สมัครสมาชิก</div><div class="nm2">ตรวจสอบข้อมูล</div></div></div>
+      <div class="sc" style="padding-top:14px">
+        <div class="banner warn"><strong>ชื่อ-นามสกุลไม่ตรงกัน</strong> — ระบบตรวจพบความแตกต่างระหว่างข้อมูลจาก eKYC กับข้อมูลในระบบประกัน</div>
+        <div class="name-box mismatch" style="margin-bottom:6px">
+          <div class="name-lbl" style="color:#791F1F">ชื่อในบัตรประชาชน (eKYC)</div>
+          <div class="name-val" style="color:#791F1F">สมหญิง จริงใจ-สุข</div>
+          <div style="font-size:9px;color:#991b1b;margin-top:2px">ชื่อใหม่หลังแต่งงาน</div>
+        </div>
+        <div class="name-box old">
+          <div class="name-lbl" style="color:var(--txs)">ชื่อในระบบประกัน (เดิม)</div>
+          <div class="name-val">สมหญิง จริงใจ</div>
+          <div style="font-size:9px;color:var(--txs);margin-top:2px">ชื่อที่ใช้ตอนทำประกัน</div>
+        </div>
+        <div style="font-size:11px;font-weight:700;color:var(--tx);margin:10px 0 6px">เลือกวิธีดำเนินการ</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="background:var(--gl);border-radius:9px;padding:10px 12px;border:.5px solid var(--g);cursor:pointer">
+            <div style="font-size:11px;font-weight:700;color:var(--gd);margin-bottom:2px">✏️ แก้ไขชื่อในระบบ (แนะนำ)</div>
+            <div style="font-size:10px;color:var(--gm)">ส่งคำร้องขอเปลี่ยนชื่อให้ทีมงาน</div>
+          </div>
+          <div style="background:var(--bg2);border-radius:9px;padding:10px 12px;border:.5px solid var(--brd);cursor:pointer">
+            <div style="font-size:11px;font-weight:700;color:var(--txs);margin-bottom:2px">⏭ ข้ามไปก่อน</div>
+            <div style="font-size:10px;color:var(--txs)">เข้า Portal พร้อม banner แจ้งเตือน</div>
+          </div>
+        </div>
+      </div>
+      <div class="bb">
+        <button class="bp g">✏️ แก้ไขชื่อในระบบ</button>
+        <button class="bs ghost">ข้ามไปก่อน → เข้า Portal</button>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- C-2: ฟอร์มขอเปลี่ยนชื่อ -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--a)">C-2 — ฟอร์มขอเปลี่ยนชื่อ (pre-fill)</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:#7a4d00"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:#7a4d00"><span class="bk">‹</span><div><div class="ty">สมัครสมาชิก</div><div class="nm2">ขอเปลี่ยนชื่อ</div></div></div>
+      <div class="sc" style="padding-top:12px">
+        <div class="banner info">ข้อมูลจาก eKYC ถูก pre-fill ให้อัตโนมัติ — ตรวจสอบและยืนยัน</div>
+        <div class="field">
+          <label>ชื่อใหม่ (จากบัตรประชาชน)</label>
+          <input type="text" value="สมหญิง" class="focus">
+        </div>
+        <div class="field">
+          <label>นามสกุลใหม่ (จากบัตรประชาชน)</label>
+          <input type="text" value="จริงใจ-สุข" class="focus">
+        </div>
+        <div class="field">
+          <label>เหตุผล</label>
+          <input type="text" value="เปลี่ยนชื่อหลังแต่งงาน" class="focus">
+        </div>
+        <div class="banner warn">ทีมงานจะตรวจสอบและดำเนินการภายใน 2–3 วันทำการ</div>
+        <div class="note"><strong>เอกสารที่ต้องแนบ:</strong> สำเนาบัตรประชาชน (ระบบดึงจาก eKYC อัตโนมัติ)</div>
+      </div>
+      <div class="bb">
+        <button class="bp" style="background:var(--a)">ส่งคำร้องขอเปลี่ยนชื่อ</button>
+        <button class="bs ghost">ยกเลิก</button>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- C-3: ข้ามก่อน + banner -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--a)">C-3 — ข้ามก่อน + Banner แจ้งเตือน</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:var(--g)"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:var(--g)"><span class="bk">‹</span><div><div class="ty">My Port</div><div class="nm2">กรมธรรม์ของฉัน</div></div></div>
+      <div style="background:var(--al);padding:8px 12px;display:flex;align-items:center;gap:8px;border-bottom:.5px solid #d49b30">
+        <span style="font-size:14px;flex-shrink:0">⚠️</span>
+        <div style="font-size:10px;color:#633806;line-height:1.5"><strong>ชื่อในระบบยังไม่ตรงกับบัตร</strong> — กรุณาแก้ไขที่ตั้งค่า → จัดการกรมธรรม์ <span style="text-decoration:underline;cursor:pointer">แก้ไขเลย ›</span></div>
+      </div>
+      <div class="sc" style="padding-top:10px">
+        <div style="font-size:11px;color:var(--txs);margin-bottom:8px">กรมธรรม์ 3 รายการ</div>
+        <div style="background:var(--bg);border-radius:9px;border:.5px solid var(--brd);padding:10px 12px;margin-bottom:6px">
+          <div style="font-size:11px;font-weight:700;color:var(--gd)">ซูเปอร์คุ้ม 10/3</div>
+          <div style="font-size:10px;color:var(--txs);margin-top:2px">SELife · Active</div>
+        </div>
+        <div style="background:var(--bg);border-radius:9px;border:.5px solid var(--brd);padding:10px 12px;margin-bottom:6px">
+          <div style="font-size:11px;font-weight:700;color:var(--gd)">สัญญาสุขภาพ Rider</div>
+          <div style="font-size:10px;color:var(--txs);margin-top:2px">SELife · Active</div>
+        </div>
+        <div class="note"><strong>Logic:</strong> เข้า Portal ได้ปกติ แต่ banner ติดตามทุกหน้า<br>จนกว่าจะแก้ไขชื่อสำเร็จ</div>
+      </div>
+    </div></div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     SCENARIO D: OTP ERROR CASES
+     ══════════════════════════════════════ -->
+<div class="phase-bar" style="background:linear-gradient(135deg,#6b1a1a,var(--r))">Scenario D — OTP Error Cases</div>
+<div class="phase-note">OTP ผิด · หมดอายุ · ไม่ได้รับ SMS · ถูก lock</div>
+
+<div class="pg-label red">D-1 OTP ผิด (attempt 1–2)</div>
+<div class="phones">
+
+  <!-- D-1: OTP ผิดครั้งที่ 1 -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--r)">D-1A — OTP ผิด (เหลือ 2 ครั้ง)</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:#7a1e1e"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:#7a1e1e"><span class="bk">‹</span><div><div class="ty">สมัครสมาชิก</div><div class="nm2">ผูกเบอร์มือถือ</div></div></div>
+      <div class="sc" style="padding-top:14px">
+        <div style="text-align:center;font-size:10px;color:var(--r);font-weight:700;margin-bottom:8px">
+          รหัส OTP ไม่ถูกต้อง
+        </div>
+        <div class="otp-wrap">
+          <div class="otp-box fe">X</div><div class="otp-box fe">X</div><div class="otp-box fe">X</div>
+          <div class="otp-box fe">X</div><div class="otp-box fe">X</div><div class="otp-box fe">X</div>
+        </div>
+        <div style="text-align:center;margin-bottom:8px">
+          <div style="font-size:10px;color:var(--txs);margin-bottom:5px">จำนวนครั้งที่เหลือ</div>
+          <div class="attempt-row">
+            <div class="adot used"></div><div class="adot left"></div><div class="adot left"></div>
+          </div>
+          <div style="font-size:9px;color:var(--r)">ใช้ไป 1 ครั้ง · เหลือ 2 ครั้ง</div>
+        </div>
+        <div class="otp-timer">หมดอายุใน <span style="color:var(--r);font-weight:700">03:47</span> · <span style="color:var(--b);cursor:pointer">ขอรหัสใหม่</span></div>
+        <div class="banner warn">กรอก OTP ผิด 3 ครั้ง → ระบบจะล็อกชั่วคราว 30 นาที</div>
+      </div>
+      <div class="bb">
+        <button class="bp r">ลองใหม่อีกครั้ง</button>
+        <button class="bs ghost">🔄 ขอ OTP ใหม่</button>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- D-1B: OTP ผิดครั้งที่ 2 -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--r)">D-1B — OTP ผิด (เหลือ 1 ครั้งสุดท้าย)</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:#7a1e1e"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:#7a1e1e"><span class="bk">‹</span><div><div class="ty">สมัครสมาชิก</div><div class="nm2">ผูกเบอร์มือถือ</div></div></div>
+      <div class="sc" style="padding-top:14px">
+        <div style="text-align:center;font-size:10px;color:var(--r);font-weight:700;margin-bottom:8px">รหัส OTP ไม่ถูกต้องอีกครั้ง</div>
+        <div class="otp-wrap">
+          <div class="otp-box fe">X</div><div class="otp-box fe">X</div><div class="otp-box fe">X</div>
+          <div class="otp-box fe">X</div><div class="otp-box fe">X</div><div class="otp-box fe">X</div>
+        </div>
+        <div style="text-align:center;margin-bottom:8px">
+          <div class="attempt-row">
+            <div class="adot used"></div><div class="adot used"></div><div class="adot left"></div>
+          </div>
+          <div style="font-size:9px;color:var(--r)">ใช้ไป 2 ครั้ง · เหลือ 1 ครั้ง</div>
+        </div>
+        <div class="otp-timer">หมดอายุใน <span style="color:var(--r);font-weight:700">03:22</span></div>
+        <div class="banner danger"><strong>⚠ คำเตือน:</strong> เหลือ 1 ครั้งสุดท้าย หากผิดอีกระบบจะล็อก 30 นาที กรุณาตรวจสอบ SMS อีกครั้ง</div>
+      </div>
+      <div class="bb">
+        <button class="bp r">ลองครั้งสุดท้าย</button>
+        <button class="bs ghost">🔄 ขอ OTP ใหม่ (แนะนำ)</button>
+      </div>
+    </div></div>
+  </div>
+
+</div>
+
+<div class="pg-label red">D-2 OTP ผิดเกิน 3 ครั้ง → ถูก Lock</div>
+<div class="phones">
+
+  <!-- D-2: Locked 30 min -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--r)">D-2 — ถูก Lock 30 นาที (OTP ผิด 3 ครั้ง)</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:#7a1e1e"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:#7a1e1e"><span class="bk">‹</span><div><div class="ty">สมัครสมาชิก</div><div class="nm2">บัญชีถูกล็อกชั่วคราว</div></div></div>
+      <div class="sc" style="padding-top:14px">
+        <div class="lock-box">
+          <div class="lock-icon">🔒</div>
+          <div class="lock-title">ถูกล็อกชั่วคราว</div>
+          <div class="lock-sub">กรอก OTP ผิดเกิน 3 ครั้ง<br>ระบบล็อกเพื่อความปลอดภัย</div>
+          <div class="lock-timer">29:47</div>
+          <div class="lock-timer-lbl">นาที:วินาที จนกว่าจะปลดล็อก</div>
+        </div>
+        <div class="banner warn">กรุณารอครบเวลาแล้วลองใหม่ หรือติดต่อ Call Center ถ้าต้องการความช่วยเหลือทันที</div>
+        <div class="ig">
+          <div class="igh a">ระหว่างรอ คุณสามารถ</div>
+          <div class="ir"><span class="lbl">ตรวจสอบ</span><span class="vl" style="font-size:10px">SMS เข้าถูกเบอร์ไหม</span></div>
+          <div class="ir"><span class="lbl">ติดต่อ</span><span class="vl" style="font-size:10px">Call Center 02-XXX-XXXX</span></div>
+        </div>
+      </div>
+      <div class="bb">
+        <button class="bp gray">⏳ กรุณารอ 29:47 นาที</button>
+        <button class="bs ghost">📞 ติดต่อ Call Center</button>
+      </div>
+    </div></div>
+  </div>
+
+</div>
+
+<div class="pg-label red">D-3 OTP หมดอายุ และ ไม่ได้รับ SMS</div>
+<div class="phones">
+
+  <!-- D-3A: OTP หมดอายุ -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--r)">D-3A — OTP หมดอายุ</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:#7a1e1e"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:#7a1e1e"><span class="bk">‹</span><div><div class="ty">เข้าสู่ระบบ</div><div class="nm2">OTP หมดอายุ</div></div></div>
+      <div class="sc" style="padding-top:14px">
+        <div style="text-align:center;padding:16px 0 10px">
+          <div style="font-size:40px;margin-bottom:8px">⏰</div>
+          <div style="font-size:13px;font-weight:700;color:var(--r);margin-bottom:4px">OTP หมดอายุแล้ว</div>
+          <div style="font-size:10px;color:var(--txs);line-height:1.6">รหัส OTP มีอายุ 5 นาที<br>กรุณาขอรหัสใหม่</div>
+        </div>
+        <div class="otp-wrap">
+          <div class="otp-box fe">-</div><div class="otp-box fe">-</div><div class="otp-box fe">-</div>
+          <div class="otp-box fe">-</div><div class="otp-box fe">-</div><div class="otp-box fe">-</div>
+        </div>
+        <div style="text-align:center;font-size:10px;color:var(--r);font-weight:600;margin-bottom:10px">หมดอายุแล้ว 00:00</div>
+        <div class="banner info">ขอ OTP ใหม่ได้ทันที — จำนวนครั้งที่พลาดไม่นับสะสม</div>
+      </div>
+      <div class="bb">
+        <button class="bp b">🔄 ขอ OTP ใหม่</button>
+        <button class="bs ghost">ยกเลิก</button>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- D-3B: ไม่ได้รับ SMS -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--a)">D-3B — ไม่ได้รับ SMS</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:#7a4d00"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:#7a4d00"><span class="bk">‹</span><div><div class="ty">เข้าสู่ระบบ</div><div class="nm2">ไม่ได้รับ OTP?</div></div></div>
+      <div class="sc" style="padding-top:14px">
+        <div style="text-align:center;padding:14px 0 10px">
+          <div style="font-size:40px;margin-bottom:8px">📵</div>
+          <div style="font-size:13px;font-weight:700;color:var(--a);margin-bottom:4px">ยังไม่ได้รับ SMS?</div>
+          <div style="font-size:10px;color:var(--txs);line-height:1.6">ตรวจสอบสัญญาณมือถือ<br>หรือลองขอ OTP ใหม่</div>
+        </div>
+        <div class="ig">
+          <div class="igh a">สิ่งที่ต้องตรวจสอบ</div>
+          <div class="ir"><span class="lbl">เบอร์ที่ส่งไป</span><span class="vl">089-XXX-X466</span></div>
+          <div class="ir"><span class="lbl">สัญญาณ</span><span class="vl" style="font-size:10px">ตรวจสอบว่ามีสัญญาณดี</span></div>
+          <div class="ir"><span class="lbl">Spam filter</span><span class="vl" style="font-size:10px">ตรวจกล่อง spam</span></div>
+          <div class="ir"><span class="lbl">เบอร์ถูกต้อง?</span><span class="vl" style="font-size:10px">ติดต่อ Call Center</span></div>
+        </div>
+        <div class="otp-timer">ขอ OTP ใหม่ได้ใน <span style="color:var(--b);font-weight:700">00:45</span></div>
+      </div>
+      <div class="bb">
+        <button class="bp" style="background:var(--a)">🔄 ขอ OTP ใหม่</button>
+        <button class="bs ghost">📞 ติดต่อ Call Center</button>
+      </div>
+    </div></div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     SCENARIO E: PASSWORD ERROR CASES
+     ══════════════════════════════════════ -->
+<div class="phase-bar" style="background:linear-gradient(135deg,#6b1a1a,var(--r))">Scenario E — Password Error Cases</div>
+<div class="phase-note">รหัสผ่านผิด · ลืมรหัสผ่าน · Lock บัญชี</div>
+
+<div class="phones">
+
+  <!-- E-1: รหัสผ่านผิด -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--r)">E-1 — รหัสผ่านผิด (เหลือ 2 ครั้ง)</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:#7a1e1e"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:#7a1e1e"><span class="bk">‹</span><div><div class="ty">เข้าสู่ระบบ</div><div class="nm2">รหัสผ่านไม่ถูกต้อง</div></div></div>
+      <div class="sc" style="padding-top:14px">
+        <div class="field">
+          <label>เลขบัตรประชาชน / เบอร์มือถือ</label>
+          <input type="text" value="089-773-4466" class="disabled">
+        </div>
+        <div class="field">
+          <label>รหัสผ่าน</label>
+          <div class="pw-toggle">
+            <input type="password" value="••••••••" class="error">
+            <span class="pw-eye">👁</span>
+          </div>
+          <div class="err-msg">⚠ รหัสผ่านไม่ถูกต้อง — เหลือ 2 ครั้ง</div>
+        </div>
+        <div style="text-align:right;margin-bottom:10px">
+          <span style="font-size:10px;color:var(--b);cursor:pointer;text-decoration:underline">ลืมรหัสผ่าน?</span>
+        </div>
+        <div class="banner danger"><strong>คำเตือน:</strong> กรอกผิดอีก 2 ครั้ง บัญชีจะถูกล็อก 24 ชั่วโมง</div>
+        <div class="attempt-row" style="margin-top:4px">
+          <div class="adot used"></div><div class="adot left"></div><div class="adot left"></div>
+        </div>
+      </div>
+      <div class="bb">
+        <button class="bp r">ลองใหม่</button>
+        <button class="bs ghost">ลืมรหัสผ่าน? รีเซ็ตเลย</button>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- E-2: ลืมรหัสผ่าน -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--b)">E-2 — ลืมรหัสผ่าน → รีเซ็ต</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:var(--b)"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:var(--b)"><span class="bk">‹</span><div><div class="ty">เข้าสู่ระบบ</div><div class="nm2">รีเซ็ตรหัสผ่าน</div></div></div>
+      <div class="sc" style="padding-top:16px">
+        <div style="text-align:center;margin-bottom:14px">
+          <div style="font-size:36px;margin-bottom:8px">🔑</div>
+          <div style="font-size:13px;font-weight:700;color:var(--tx);margin-bottom:4px">รีเซ็ตรหัสผ่าน</div>
+          <div style="font-size:10px;color:var(--txs)">ระบบจะส่ง OTP ไปยังเบอร์มือถือที่ลงทะเบียน</div>
+        </div>
+        <div class="field">
+          <label>เบอร์มือถือที่ลงทะเบียน</label>
+          <input type="text" placeholder="089-XXX-XXXX" class="focus">
+          <div class="hint">ใส่เบอร์มือถือที่ใช้สมัครสมาชิก</div>
+        </div>
+        <div class="banner info">ระบบจะส่ง OTP ไปยังเบอร์มือถือเพื่อยืนยันตัวตนก่อนรีเซ็ต</div>
+        <div class="note"><strong>หากจำเบอร์ไม่ได้:</strong> ติดต่อ Call Center พร้อมเลขบัตรประชาชน</div>
+      </div>
+      <div class="bb">
+        <button class="bp b">📱 ส่ง OTP เพื่อรีเซ็ต</button>
+        <button class="bs ghost">กลับหน้าเข้าสู่ระบบ</button>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- E-3: ตั้งรหัสผ่านใหม่ -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--b)">E-3 — ตั้งรหัสผ่านใหม่</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:var(--b)"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:var(--b)"><span class="bk">‹</span><div><div class="ty">รีเซ็ตรหัสผ่าน</div><div class="nm2">ตั้งรหัสผ่านใหม่</div></div></div>
+      <div class="sc" style="padding-top:14px">
+        <div class="banner success">ยืนยันตัวตนสำเร็จ ✓ กรุณาตั้งรหัสผ่านใหม่</div>
+        <div class="field">
+          <label>รหัสผ่านใหม่</label>
+          <div class="pw-toggle">
+            <input type="password" placeholder="อย่างน้อย 8 ตัว" class="focus">
+            <span class="pw-eye">👁</span>
+          </div>
+          <div class="hint">ต้องมีตัวอักษร ตัวเลข และอักขระพิเศษ</div>
+        </div>
+        <div class="field">
+          <label>ยืนยันรหัสผ่านใหม่</label>
+          <div class="pw-toggle">
+            <input type="password" placeholder="กรอกอีกครั้ง" class="focus">
+            <span class="pw-eye">👁</span>
+          </div>
+        </div>
+        <!-- Password strength -->
+        <div style="margin-bottom:10px">
+          <div style="font-size:10px;color:var(--txs);margin-bottom:4px">ความปลอดภัยรหัสผ่าน</div>
+          <div style="display:flex;gap:3px">
+            <div style="flex:1;height:4px;background:var(--g);border-radius:2px"></div>
+            <div style="flex:1;height:4px;background:var(--g);border-radius:2px"></div>
+            <div style="flex:1;height:4px;background:var(--a);border-radius:2px"></div>
+            <div style="flex:1;height:4px;background:var(--brd);border-radius:2px"></div>
+          </div>
+          <div style="font-size:9px;color:var(--a);margin-top:2px">ปานกลาง — เพิ่มอักขระพิเศษ</div>
+        </div>
+      </div>
+      <div class="bb">
+        <button class="bp g">✓ บันทึกรหัสผ่านใหม่</button>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- E-4: บัญชีถูก Lock 24 ชม. -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--r)">E-4 — บัญชีถูก Lock 24 ชม. (ผิด 3 ครั้ง)</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:#7a1e1e"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:#7a1e1e"><span class="bk">‹</span><div><div class="ty">เข้าสู่ระบบ</div><div class="nm2">บัญชีถูกล็อก</div></div></div>
+      <div class="sc" style="padding-top:14px">
+        <div class="lock-box">
+          <div class="lock-icon">🔒</div>
+          <div class="lock-title">บัญชีถูกล็อก 24 ชั่วโมง</div>
+          <div class="lock-sub">กรอกรหัสผ่านผิดเกิน 3 ครั้ง<br>ระบบล็อกเพื่อความปลอดภัยของคุณ</div>
+          <div class="lock-timer">23:14:32</div>
+          <div class="lock-timer-lbl">ชม:นาที:วินาที จนกว่าจะปลดล็อก</div>
+        </div>
+        <div class="banner warn">หากต้องการใช้งานทันที กรุณาติดต่อ Call Center เพื่อปลดล็อกบัญชี</div>
+        <div style="background:var(--bg2);border-radius:9px;padding:10px 12px;margin-bottom:8px">
+          <div style="font-size:10px;font-weight:700;color:var(--tx);margin-bottom:5px">วิธีปลดล็อกทันที</div>
+          <div style="font-size:10px;color:var(--txs);line-height:1.7">
+            1. ติดต่อ Call Center 02-XXX-XXXX<br>
+            2. แจ้งเลขบัตรประชาชนเพื่อยืนยันตัวตน<br>
+            3. ทีมงานจะปลดล็อกให้ภายใน 5 นาที
+          </div>
+        </div>
+      </div>
+      <div class="bb">
+        <button class="bp r">📞 ติดต่อ Call Center</button>
+        <button class="bs ghost">รีเซ็ตรหัสผ่านด้วย OTP</button>
+      </div>
+    </div></div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     SCENARIO F: eKYC FAIL
+     ══════════════════════════════════════ -->
+<div class="phase-bar" style="background:linear-gradient(135deg,#6b1a1a,var(--r))">Scenario F — eKYC ยืนยันตัวตนไม่สำเร็จ</div>
+<div class="phase-note">ถ่ายบัตรไม่ชัด · ใบหน้าไม่ตรง · เอกสารไม่ถูกต้อง</div>
+
+<div class="phones">
+
+  <!-- F-1: ถ่ายบัตรไม่ชัด -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--r)">F-1 — ถ่ายบัตรไม่ชัด / แสงไม่พอ</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:#7a1e1e"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:#7a1e1e"><span class="bk">‹</span><div><div class="ty">สมัครสมาชิก</div><div class="nm2">ยืนยันตัวตน — ล้มเหลว</div></div></div>
+      <div class="sc" style="padding-top:14px">
+        <div class="kyc-area" style="background:var(--rl)">
+          <div class="kyc-icon">📷❌</div>
+          <div class="kyc-title" style="color:#791F1F">สแกนบัตรไม่สำเร็จ</div>
+          <div class="kyc-sub" style="color:#991b1b">ภาพไม่ชัดเจนหรือแสงไม่เพียงพอ<br>กรุณาลองใหม่</div>
+          <div class="kyc-steps" style="margin-top:10px">
+            <div class="kyc-step err"><div class="ic">🪪</div>บัตรประชาชน</div>
+            <div class="kyc-step"><div class="ic">🤳</div>ใบหน้า</div>
+            <div class="kyc-step"><div class="ic">✅</div>ยืนยัน</div>
+          </div>
+        </div>
+        <div class="ig">
+          <div class="igh a">เคล็ดลับเพื่อให้สำเร็จ</div>
+          <div class="ir"><span class="lbl">💡 แสงสว่าง</span><span class="vl" style="font-size:10px">อยู่ในที่มีแสงสว่างเพียงพอ</span></div>
+          <div class="ir"><span class="lbl">📏 ระยะห่าง</span><span class="vl" style="font-size:10px">วางบัตรห่างกล้อง 20–30 ซม.</span></div>
+          <div class="ir"><span class="lbl">🔲 กรอบ</span><span class="vl" style="font-size:10px">ให้บัตรอยู่ในกรอบทั้งหมด</span></div>
+          <div class="ir"><span class="lbl">🚫 เงา</span><span class="vl" style="font-size:10px">หลีกเลี่ยงเงาบนบัตร</span></div>
+        </div>
+        <div class="note"><strong>เหลือ:</strong> 2 ครั้ง — eKYC ลองได้สูงสุด 3 ครั้ง/วัน</div>
+      </div>
+      <div class="bb">
+        <button class="bp r">🔄 ลองสแกนบัตรใหม่</button>
+        <button class="bs ghost">📞 ขอความช่วยเหลือ</button>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- F-2: ใบหน้าไม่ตรง -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--r)">F-2 — ใบหน้าไม่ตรง (Face mismatch)</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:#7a1e1e"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:#7a1e1e"><span class="bk">‹</span><div><div class="ty">สมัครสมาชิก</div><div class="nm2">ยืนยันตัวตน — ล้มเหลว</div></div></div>
+      <div class="sc" style="padding-top:14px">
+        <div class="kyc-area" style="background:var(--rl)">
+          <div class="kyc-icon">🤳❌</div>
+          <div class="kyc-title" style="color:#791F1F">ใบหน้าไม่ตรงกับบัตร</div>
+          <div class="kyc-sub" style="color:#991b1b">ระบบตรวจสอบพบว่าใบหน้า<br>ไม่ตรงกับรูปในบัตรประชาชน</div>
+          <div class="kyc-steps" style="margin-top:10px">
+            <div class="kyc-step done"><div class="ic">🪪</div>บัตรประชาชน</div>
+            <div class="kyc-step err"><div class="ic">🤳</div>ใบหน้า</div>
+            <div class="kyc-step"><div class="ic">✅</div>ยืนยัน</div>
+          </div>
+        </div>
+        <div class="ig">
+          <div class="igh a">เคล็ดลับถ่ายภาพใบหน้า</div>
+          <div class="ir"><span class="lbl">😐 สีหน้า</span><span class="vl" style="font-size:10px">ไม่ยิ้ม ไม่ขมวดคิ้ว หน้าตรง</span></div>
+          <div class="ir"><span class="lbl">💡 แสง</span><span class="vl" style="font-size:10px">ไม่มีแสงสะท้อน ไม่ย้อนแสง</span></div>
+          <div class="ir"><span class="lbl">🕶 แว่น/หมวก</span><span class="vl" style="font-size:10px">ถอดแว่นหรือหมวกออกก่อน</span></div>
+        </div>
+        <div class="banner warn">เหลืออีก 1 ครั้ง — หากยังล้มเหลว กรุณาติดต่อ Call Center</div>
+      </div>
+      <div class="bb">
+        <button class="bp r">🔄 ถ่ายใบหน้าใหม่</button>
+        <button class="bs ghost">📞 ติดต่อ Call Center</button>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- F-3: eKYC ล้มเหลวครบ 3 ครั้ง -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--r)">F-3 — eKYC ล้มเหลวครบ 3 ครั้ง</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:#7a1e1e"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:#7a1e1e"><span class="bk">‹</span><div><div class="ty">สมัครสมาชิก</div><div class="nm2">ยืนยันตัวตนไม่สำเร็จ</div></div></div>
+      <div class="sc" style="padding-top:14px">
+        <div class="lock-box">
+          <div class="lock-icon">❌</div>
+          <div class="lock-title">ยืนยันตัวตนไม่สำเร็จ</div>
+          <div class="lock-sub">ลองซ้ำเกินจำนวนครั้งที่กำหนด<br>กรุณาติดต่อ Call Center</div>
+        </div>
+        <div class="banner danger">ไม่สามารถยืนยันตัวตนผ่านช่องทางออนไลน์ได้ในขณะนี้</div>
+        <div class="ig">
+          <div class="igh r">ช่องทางทางเลือก</div>
+          <div class="ir"><span class="lbl">📞 Call Center</span><span class="vl b" style="font-size:10px">02-XXX-XXXX</span></div>
+          <div class="ir"><span class="lbl">🏢 สาขา</span><span class="vl" style="font-size:10px">ไปสาขาพร้อมบัตรประชาชน</span></div>
+          <div class="ir"><span class="lbl">📧 Email</span><span class="vl" style="font-size:10px">support@selife.co.th</span></div>
+        </div>
+        <div class="note"><strong>หมายเหตุ:</strong> สามารถลองใหม่ได้พรุ่งนี้ (reset รายวัน)</div>
+      </div>
+      <div class="bb">
+        <button class="bp r">📞 ติดต่อ Call Center</button>
+        <button class="bs ghost">ลองใหม่พรุ่งนี้</button>
+      </div>
+    </div></div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     SCENARIO G: CONSENT ERROR
+     ══════════════════════════════════════ -->
+<div class="phase-bar" style="background:linear-gradient(135deg,#3c3434,#555)">Scenario G — Consent ไม่ครบ / ยกเลิกกลางคัน</div>
+<div class="phase-note">ปิด app กลางคัน · กด back ก่อนครบ · Consent บางส่วน</div>
+
+<div class="phones">
+
+  <!-- G-1: กด back ระหว่าง Consent -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--txs)">G-1 — กด Back ระหว่าง Consent (Confirm popup)</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:var(--g)"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:var(--g)"><span class="bk">‹</span><div><div class="ty">สมัครสมาชิก</div><div class="nm2">ความยินยอม</div></div></div>
+      <div class="pov" style="background:rgba(0,0,0,.5)">
+        <div class="pop">
+          <div class="pop-h">
+            <div class="pop-t">⚠️ ออกจากหน้านี้?</div>
+            <div class="pop-x">✕</div>
+          </div>
+          <div style="font-size:10px;color:var(--txs);line-height:1.7;margin-bottom:14px">
+            ถ้าออกตอนนี้ ข้อมูลที่กรอกจะไม่ถูกบันทึก คุณต้องเริ่มต้นใหม่ตั้งแต่ต้น
+          </div>
+          <div class="br2" style="gap:8px">
+            <button class="bp gray" style="border-radius:14px;padding:9px 0;font-size:11px">ออกจากหน้านี้</button>
+            <button class="bp g" style="border-radius:14px;padding:9px 0;font-size:11px">อยู่ต่อ</button>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- G-2: กลับมา Resume -->
+  <div class="pw">
+    <div class="plbl" style="color:var(--gm)">G-2 — กลับมา Resume จากที่ค้างไว้</div>
+    <div class="ph"><div class="ps">
+      <div class="sb" style="background:var(--g)"><span>9:41</span><span>▲◆■</span></div>
+      <div class="pnb" style="background:var(--g)"><span class="bk">‹</span><div><div class="ty">Thai Group Portal</div><div class="nm2">ยินดีต้อนรับกลับ</div></div></div>
+      <div class="sc" style="padding-top:14px">
+        <div style="text-align:center;margin-bottom:12px">
+          <div style="font-size:32px;margin-bottom:8px">👋</div>
+          <div style="font-size:13px;font-weight:700;color:var(--tx)">ยินดีต้อนรับกลับ</div>
+          <div style="font-size:10px;color:var(--txs);margin-top:3px">คุณสมัครค้างไว้ที่ขั้นตอน Consent</div>
+        </div>
+        <div class="ig">
+          <div class="igh g">ความคืบหน้า</div>
+          <div class="ir hl"><span class="lbl">eKYC</span><span class="vl g">เสร็จสิ้น ✓</span></div>
+          <div class="ir hl"><span class="lbl">ผูกเบอร์</span><span class="vl g">เสร็จสิ้น ✓</span></div>
+          <div class="ir hl"><span class="lbl">ข้อมูล</span><span class="vl g">เสร็จสิ้น ✓</span></div>
+          <div class="ir"><span class="lbl">Consent</span><span class="vl" style="color:var(--a)">ยังไม่ครบ ⏳</span></div>
+        </div>
+        <div class="banner info">ดำเนินการต่อจากที่ค้างไว้ได้เลย — ไม่ต้องเริ่มใหม่</div>
+      </div>
+      <div class="bb">
+        <button class="bp g">ดำเนินการต่อ → Consent</button>
+        <button class="bs ghost">เริ่มใหม่ทั้งหมด</button>
+      </div>
+    </div></div>
+  </div>
+
+</div>
+
+<!-- ══ Legend ══ -->
+<div class="legend">
+  <div><span class="ldot" style="background:var(--g)"></span>Happy Case (Scenario A)</div>
+  <div><span class="ldot" style="background:var(--b)"></span>Returning User (B)</div>
+  <div><span class="ldot" style="background:var(--a)"></span>Name Mismatch (C)</div>
+  <div><span class="ldot" style="background:var(--r)"></span>OTP Error (D)</div>
+  <div><span class="ldot" style="background:#A32D2D"></span>Password Error (E)</div>
+  <div><span class="ldot" style="background:#E24B4A"></span>eKYC Fail (F)</div>
+  <div><span class="ldot" style="background:#555"></span>Consent Error (G)</div>
+</div>
+
+</body>
+</html>
